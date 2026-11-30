@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > [!IMPORTANT]
 > This change has the ability to now cause a failure in a request based on Harmony's 75% failure cancellation policy. By fanning out every requested variable in a request, if 75% of those varaibles produce errors, Harmony will cancel any remaining request and report the entire request as a failure.
 > In the past a request could have many different outcomes based on the list of input variables passed to net2cog. Some variables could be silently skipped showing a successful run returning only variables were processed. Other requests could fail the entire job completely returning no results.
-> All of the fanned out requests that include variables that would have been silently skipped before, will now include a failed job, but in general the request will return `complete_with_errors` as long as more than 75% of the variables requested are convertable.
+> All of the fanned out requests that include variables that would have been silently skipped before, will now include a failed job, but in general the request will return `complete_with_errors` as long as more than 75% of the variables requested are convertible.
 
 ## [v0.0.1] - 2026-10-20
 
