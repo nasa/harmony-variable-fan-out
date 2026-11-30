@@ -48,9 +48,11 @@ class VariableFanOutAdapter(BaseHarmonyAdapter):
         skipped locally without fanning out and repeating downloads.
 
         Returns a tuple of the input Message and either the input Catalog (on
-        error), or a list of catalogs, one per
-        item/variable pair, each containing a single item from the input
-        catalog amended with one of its variables.
+        error), or a list of catalogs, one per item/variable pair, each
+        containing a single item from the input catalog amended with one of its
+        variables.
+        If the environmental variable HARMONY_VARIABLE_FAN_OUT_ENABLED is
+        explicitly set to false. The input catalog is returned unchanged.
 
         """
         if not self.catalog:

@@ -13,7 +13,7 @@ example/
 │   ├── 📄 catalog0.json                       Catalog linking to the one granule item
 │   └── 📄 granule_G1256108793-EEDTEST.json    Item whose data asset is the SPL4SMLM granule
 ├── 📁 fanned-out-output/                      (created by the fan-out example) one catalogN.json per variable
-└── 📁 explicit-variable-output/               (created by the explicit example) the unchanged catalog
+└── 📁 explicit-variable-output/               (created by the explicit example) one catalogN.json per requested variable
 ```
 
 Run the commands below from the root of the repository, with a UAT bearer token in `UAT_BEARER`.
@@ -47,11 +47,11 @@ grep -r '"harmony:variable"' example/fanned-out-output
 
 ## Explicit Variables
 
-A request that contains one or more variables explicitly requested will not fan out but pass through unchanged. A Harmony URL request would look like:
+A request that contains one or more variables explicitly requested will fan out, but only on the variables present in the Harmony Message. A Harmony URL request would look like:
 
 `https://harmony.uat.earthdata.nasa.gov/C1256108792-EEDTEST/ogc-api-coverages/1.0.0/collections/parameter_vars/coverage/rangeset?forceAsync=true&label=net2cog-test&granuleId=G1256108793-EEDTEST&format=image%2Ftiff&maxResults=1&variable=%2FLand-Model-Constants_Data%2Fmwrtm_rghhmin&variable=cell_lon`
 
-In this case we call the command on the same Catalog but our Harmony Message now contains explicit variables.
+In this case we call the command on the same Catalog but our Harmony Message now contains explicit variables (`/Land-Model-Constants_Data/mwrtm_rghhmin` and `cell_lon`).
 
 
 ```shell
@@ -63,7 +63,9 @@ uv run python -m variable_fan_out \
   --harmony-metadata-dir example/explicit-variable-output
 ```
 
-You can see the output includes a loggging line:
-`"message": "explicit variables requested; exiting without creating fan out catalogs"`
+You can see the output includes logging lines showing the requested variables are used:
+`"message": "Using requested variables for item granule-uuid: ['/Land-Model-Constants_Data/mwrtm_rghhmin', 'cell_lon']"`
+`"message": "Creating output catalog for item granule-uuid, variable: /Land-Model-Constants_Data/mwrtm_rghhmin"`
+`"message": "Creating output catalog for item granule-uuid, variable: cell_lon"`
 
-And if you look in the output directory, `example/explicit-variable-output`, you will see just the single Catalog.
+And if you look in the output directory, `example/explicit-variable-output`, you will see just two catalogs (`catalog0.json` and `catalog1.json`), each holding one item with its `"harmony:variable"`.
